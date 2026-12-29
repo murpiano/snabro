@@ -1,0 +1,394 @@
+[
+  {
+    "name": "Snabro/User menu",
+    "active": true,
+    "tokens": [
+      {
+        "name": "color.background",
+        "type": "color",
+        "value": "#FFFFFF"
+      },
+      {
+        "name": "color.border",
+        "type": "color",
+        "value": "#E5E5E5"
+      },
+      {
+        "name": "color.foreground",
+        "type": "color",
+        "value": "#0A0A0A"
+      },
+      {
+        "name": "radius.lg",
+        "type": "borderRadius",
+        "value": "10px"
+      }
+    ]
+  },
+  {
+    "name": "Snabro/foundations",
+    "active": true,
+    "tokens": [
+      {
+        "name": "snabro.color.surface",
+        "type": "color",
+        "value": "#ffffff"
+      },
+      {
+        "name": "snabro.color.foreground",
+        "type": "color",
+        "value": "#171717"
+      },
+      {
+        "name": "snabro.color.e5e5e5",
+        "type": "color",
+        "value": "#e5e5e5"
+      },
+      {
+        "name": "snabro.color.d6deea",
+        "type": "color",
+        "value": "#d6deea"
+      },
+      {
+        "name": "snabro.color.muted",
+        "type": "color",
+        "value": "#626262"
+      },
+      {
+        "name": "snabro.color.selected",
+        "type": "color",
+        "value": "#e5f6ef"
+      },
+      {
+        "name": "snabro.color.primary",
+        "type": "color",
+        "value": "#007760"
+      },
+      {
+        "name": "snabro.color.111111",
+        "type": "color",
+        "value": "#111111"
+      },
+      {
+        "name": "snabro.color.subtle",
+        "type": "color",
+        "value": "#fafafa"
+      },
+      {
+        "name": "snabro.color.bddbd0",
+        "type": "color",
+        "value": "#bddbd0"
+      },
+      {
+        "name": "snabro.color.92a39c",
+        "type": "color",
+        "value": "#92a39c"
+      },
+      {
+        "name": "snabro.color.d7dfec",
+        "type": "color",
+        "value": "#d7dfec"
+      },
+      {
+        "name": "snabro.color.cfdfd8",
+        "type": "color",
+        "value": "#cfdfd8"
+      },
+      {
+        "name": "snabro.color.8a8a8a",
+        "type": "color",
+        "value": "#8a8a8a"
+      },
+      {
+        "name": "snabro.color.disabled",
+        "type": "color",
+        "value": "#e8eef6"
+      },
+      {
+        "name": "snabro.color.5a6980",
+        "type": "color",
+        "value": "#5a6980"
+      },
+      {
+        "name": "snabro.color.51617b",
+        "type": "color",
+        "value": "#51617b"
+      },
+      {
+        "name": "snabro.font.size16",
+        "type": "fontSizes",
+        "value": "16px"
+      },
+      {
+        "name": "snabro.font.size21_12",
+        "type": "fontSizes",
+        "value": "21.12px"
+      },
+      {
+        "name": "snabro.font.size15_04",
+        "type": "fontSizes",
+        "value": "15.04px"
+      },
+      {
+        "name": "snabro.font.size13_12",
+        "type": "fontSizes",
+        "value": "13.12px"
+      },
+      {
+        "name": "snabro.font.size12",
+        "type": "fontSizes",
+        "value": "12px"
+      },
+      {
+        "name": "snabro.font.size16_64",
+        "type": "fontSizes",
+        "value": "16.64px"
+      },
+      {
+        "name": "snabro.font.size12_48",
+        "type": "fontSizes",
+        "value": "12.48px"
+      },
+      {
+        "name": "snabro.font.size11_68",
+        "type": "fontSizes",
+        "value": "11.68px"
+      },
+      {
+        "name": "snabro.font.size28_8",
+        "type": "fontSizes",
+        "value": "28.8px"
+      },
+      {
+        "name": "snabro.font.size14",
+        "type": "fontSizes",
+        "value": "14px"
+      },
+      {
+        "name": "snabro.font.size18_56",
+        "type": "fontSizes",
+        "value": "18.56px"
+      },
+      {
+        "name": "snabro.font.size12_8",
+        "type": "fontSizes",
+        "value": "12.8px"
+      },
+      {
+        "name": "snabro.font.size19_2",
+        "type": "fontSizes",
+        "value": "19.2px"
+      },
+      {
+        "name": "snabro.font.size32",
+        "type": "fontSizes",
+        "value": "32px"
+      },
+      {
+        "name": "snabro.font.size20_48",
+        "type": "fontSizes",
+        "value": "20.48px"
+      },
+      {
+        "name": "snabro.font.size28",
+        "type": "fontSizes",
+        "value": "28px"
+      },
+      {
+        "name": "snabro.font.size14_4",
+        "type": "fontSizes",
+        "value": "14.4px"
+      },
+      {
+        "name": "snabro.font.size22",
+        "type": "fontSizes",
+        "value": "22px"
+      },
+      {
+        "name": "snabro.font.size14_24",
+        "type": "fontSizes",
+        "value": "14.24px"
+      },
+      {
+        "name": "snabro.font.size12_96",
+        "type": "fontSizes",
+        "value": "12.96px"
+      },
+      {
+        "name": "snabro.font.size11_52",
+        "type": "fontSizes",
+        "value": "11.52px"
+      },
+      {
+        "name": "snabro.font.size13_44",
+        "type": "fontSizes",
+        "value": "13.44px"
+      },
+      {
+        "name": "snabro.font.size24_8",
+        "type": "fontSizes",
+        "value": "24.8px"
+      },
+      {
+        "name": "snabro.font.size11_84",
+        "type": "fontSizes",
+        "value": "11.84px"
+      },
+      {
+        "name": "snabro.font.size14_72",
+        "type": "fontSizes",
+        "value": "14.72px"
+      },
+      {
+        "name": "snabro.font.size22_4",
+        "type": "fontSizes",
+        "value": "22.4px"
+      },
+      {
+        "name": "snabro.font.size19_52",
+        "type": "fontSizes",
+        "value": "19.52px"
+      },
+      {
+        "name": "snabro.font.size11_2",
+        "type": "fontSizes",
+        "value": "11.2px"
+      },
+      {
+        "name": "snabro.space.4",
+        "type": "spacing",
+        "value": "4px"
+      },
+      {
+        "name": "snabro.radius.4",
+        "type": "borderRadius",
+        "value": "4px"
+      },
+      {
+        "name": "snabro.space.6",
+        "type": "spacing",
+        "value": "6px"
+      },
+      {
+        "name": "snabro.radius.6",
+        "type": "borderRadius",
+        "value": "6px"
+      },
+      {
+        "name": "snabro.space.8",
+        "type": "spacing",
+        "value": "8px"
+      },
+      {
+        "name": "snabro.radius.8",
+        "type": "borderRadius",
+        "value": "8px"
+      },
+      {
+        "name": "snabro.space.9",
+        "type": "spacing",
+        "value": "9px"
+      },
+      {
+        "name": "snabro.radius.9",
+        "type": "borderRadius",
+        "value": "9px"
+      },
+      {
+        "name": "snabro.space.10",
+        "type": "spacing",
+        "value": "10px"
+      },
+      {
+        "name": "snabro.radius.10",
+        "type": "borderRadius",
+        "value": "10px"
+      },
+      {
+        "name": "snabro.space.12",
+        "type": "spacing",
+        "value": "12px"
+      },
+      {
+        "name": "snabro.radius.12",
+        "type": "borderRadius",
+        "value": "12px"
+      },
+      {
+        "name": "snabro.space.16",
+        "type": "spacing",
+        "value": "16px"
+      },
+      {
+        "name": "snabro.radius.16",
+        "type": "borderRadius",
+        "value": "16px"
+      },
+      {
+        "name": "snabro.space.18",
+        "type": "spacing",
+        "value": "18px"
+      },
+      {
+        "name": "snabro.radius.18",
+        "type": "borderRadius",
+        "value": "18px"
+      },
+      {
+        "name": "snabro.space.24",
+        "type": "spacing",
+        "value": "24px"
+      },
+      {
+        "name": "snabro.radius.24",
+        "type": "borderRadius",
+        "value": "24px"
+      },
+      {
+        "name": "snabro.space.32",
+        "type": "spacing",
+        "value": "32px"
+      },
+      {
+        "name": "snabro.radius.32",
+        "type": "borderRadius",
+        "value": "32px"
+      },
+      {
+        "name": "snabro.font.family",
+        "type": "fontFamilies",
+        "value": ["Inter"]
+      },
+      {
+        "name": "snabro.font.weight400",
+        "type": "fontWeights",
+        "value": "400"
+      },
+      {
+        "name": "snabro.font.weight500",
+        "type": "fontWeights",
+        "value": "500"
+      },
+      {
+        "name": "snabro.font.weight600",
+        "type": "fontWeights",
+        "value": "600"
+      },
+      {
+        "name": "snabro.font.weight700",
+        "type": "fontWeights",
+        "value": "700"
+      },
+      {
+        "name": "snabro.space.11",
+        "type": "spacing",
+        "value": "11px"
+      },
+      {
+        "name": "snabro.font.geist",
+        "type": "fontFamilies",
+        "value": ["Geist"]
+      }
+    ]
+  }
+]

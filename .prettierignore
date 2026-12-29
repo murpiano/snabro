@@ -1,0 +1,12 @@
+node_modules
+dist
+raw
+.agents
+AGENTS.md
+.playwright-mcp
+resources
+public
+package-lock.json
+playwright-report
+test-results
+*.tsbuildinfo
