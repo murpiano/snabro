@@ -1,17 +1,27 @@
-import { useEffect, useRef } from "react";
-import { useCurrentOrder, useOrderStore } from "@/entities/order";
-/** Keep the visible fill when the demonstration pauses or changes stages. */
+import { useLayoutEffect, useRef } from "react";
+import { stages, useCurrentOrder, useOrderStore } from "@/entities/order";
+
+/** Animate forward only; rewinds and new rows start at their exact stage. */
 export function useRowProgress(route: string) {
-  const row = useRef<HTMLTableRowElement>(null),
-    animation = useRef<Animation | null>(null),
-    previous = useRef("");
-  const o = useCurrentOrder(),
-    company = useOrderStore((s) => s.company),
-    running = useOrderStore((s) => s.running),
-    signature = `${company}/${o.phase}/${o.count}`;
-  useEffect(() => {
+  const row = useRef<HTMLTableRowElement>(null);
+  const animation = useRef<Animation | null>(null);
+  const automatic = useRef(false);
+  const previous = useRef<{
+    element: HTMLTableRowElement;
+    company: string;
+    target: number;
+    stage: number;
+  } | null>(null);
+  const o = useCurrentOrder();
+  const company = useOrderStore((s) => s.company);
+  const running = useOrderStore((s) => s.running);
+
+  useLayoutEffect(() => {
     const element = row.current;
-    if (!element) return;
+    if (!element) {
+      previous.current = null;
+      return;
+    }
     const target = {
       empty: 0,
       received: 0,
@@ -24,18 +34,29 @@ export function useRowProgress(route: string) {
       completed: 0,
       cancelled: 0,
     }[o.phase];
-    const from = getComputedStyle(element).backgroundSize;
+    const stage = stages.findIndex((phase) => phase === o.phase);
+    const last = previous.current;
+    const from =
+      Number.parseFloat(getComputedStyle(element).backgroundSize) || 0;
+    previous.current = { element, company, target, stage };
+    const active = useOrderStore.getState().running;
+    automatic.current = active;
+
     if (
+      last?.element !== element ||
+      last.company !== company ||
+      stage < last.stage ||
+      target < last.target ||
+      target <= from ||
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      ["completed", "cancelled"].includes(o.phase)
+      ["received", "completed", "cancelled"].includes(o.phase)
     ) {
       element.style.backgroundSize = `${target}% 100%`;
       return;
     }
-    const active = useOrderStore.getState().running;
     const duration = active
       ? o.phase === "partial"
-        ? 9000
+        ? 3000
         : ["review", "approved"].includes(o.phase)
           ? 7200
           : o.phase === "search"
@@ -43,7 +64,10 @@ export function useRowProgress(route: string) {
             : 3000
       : 900;
     const movement = element.animate(
-      [{ backgroundSize: from }, { backgroundSize: `${target}% 100%` }],
+      [
+        { backgroundSize: `${from}% 100%` },
+        { backgroundSize: `${target}% 100%` },
+      ],
       { duration, fill: "forwards", easing: "linear" },
     );
     animation.current = movement;
@@ -53,12 +77,14 @@ export function useRowProgress(route: string) {
       animation.current = null;
     };
   }, [o.phase, o.count, company, route]);
-  useEffect(() => {
-    if (previous.current === signature) {
-      if (running) animation.current?.play();
-      else animation.current?.pause();
-    }
-    previous.current = signature;
-  }, [running, signature]);
+
+  useLayoutEffect(() => {
+    const movement = animation.current;
+    if (!movement || movement.playState === "finished") return;
+    if (running) {
+      automatic.current = true;
+      movement.play();
+    } else if (automatic.current) movement.pause();
+  }, [running]);
   return row;
 }

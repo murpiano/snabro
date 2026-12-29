@@ -1,3 +1,4 @@
+import { AttentionButton } from "@/shared/ui/attention-button";
 import { Fragment, useRef, useState } from "react";
 import { ChevronDown, LoaderCircle } from "lucide-react";
 import {
@@ -63,11 +64,11 @@ function CancelRequest() {
             event.preventDefault();
             const target =
               trigger.current ?? document.getElementById("order-status");
-            target?.focus();
+            target?.focus({ preventScroll: true });
           }}
           onOpenAutoFocus={(e) => {
             e.preventDefault();
-            safe.current?.focus();
+            safe.current?.focus({ preventScroll: true });
           }}
         >
           <DialogHeader>
@@ -331,21 +332,13 @@ export function OrderPage() {
             </div>
             <div className="bill-action">
               {o.phase === "review" ? (
-                <Button
-                  variant="outline"
-                  className="action-attention"
-                  onClick={s.approve}
-                >
+                <AttentionButton onClick={s.approve}>
                   Подтвердить предложение
-                </Button>
+                </AttentionButton>
               ) : o.phase === "approved" ? (
-                <Button
-                  variant="outline"
-                  className="action-attention"
-                  onClick={s.pay}
-                >
+                <AttentionButton onClick={s.pay}>
                   Подтвердить оплату
-                </Button>
+                </AttentionButton>
               ) : !pricesConfirmed(o) && o.phase !== "cancelled" ? (
                 <span>Идёт расчёт</span>
               ) : null}
