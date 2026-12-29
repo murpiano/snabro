@@ -1,0 +1,41 @@
+name: Repository checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - name: Load pinned publication rules
+        run: >-
+          curl --fail --silent --show-error
+          https://raw.githubusercontent.com/murpiano/murpiano-dx/072f7ec8df4a1f9aa367ddc50c0d92b4a702ff83/skills/repo-cleanup/patterns.sh
+          -o "$RUNNER_TEMP/publication-rules.sh"
+      - name: Check changed files and commit messages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/publication-rules.sh"
+          base="$BASE_SHA"
+          if [ -z "$base" ] || ! git cat-file -e "$base" 2>/dev/null; then
+            base=$(git rev-list --max-parents=0 "$HEAD_SHA" | tail -1)
+          fi
+          failed=0
+          messages=$(git log --format='%H %B' "$base..$HEAD_SHA" | grep -iE "$TEXT" || true)
+          files=$(git diff --name-only --diff-filter=A "$base" "$HEAD_SHA" | grep -E "$FILES|$SECRET_FILES" | grep -vE "$SECRET_FILES_OK" || true)
+          mentions=$(git diff -U0 "$base" "$HEAD_SHA" -- . "${LOCKS[@]}" | grep '^+' | grep -v '^+++' | grep -iE "$TEXT" || true)
+          secrets=$(git diff --name-only -G "$SECRET_TEXT" "$base" "$HEAD_SHA" -- . "${LOCKS[@]}")
+          for result in "$messages" "$files" "$mentions" "$secrets"; do
+            if [ -n "$result" ]; then
+              printf '::error::Publication check failed: %s\n' "$result"
+              failed=1
+            fi
+          done
+          exit "$failed"
