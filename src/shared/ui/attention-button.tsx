@@ -12,7 +12,7 @@ export function AttentionButton({
       {...props}
       variant="outline"
       className={cn(
-        "action-attention relative min-h-16 w-full px-3 py-2.5 text-[0.81rem] leading-[1.4] font-normal whitespace-normal max-[820px]:px-2 max-[820px]:text-xs",
+        "action-attention relative min-h-16 w-full px-3 py-2.5 text-[0.81rem] leading-[1.4] font-bold whitespace-normal rounded-[8px] shadow-none hover:bg-[var(--surface-soft)] max-[820px]:px-2 max-[820px]:text-xs",
         className,
       )}
     >
