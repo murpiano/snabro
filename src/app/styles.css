@@ -854,6 +854,10 @@
   .products-table td:nth-child(5) {
     white-space: nowrap;
   }
+  .item-row,
+  .item-row * {
+    cursor: pointer;
+  }
   .item-row:hover,
   .item-row.expanded {
     background: #f7fbf9;
@@ -1383,5 +1387,12 @@
   }
   .products-table .number-cell {
     font-size: 0.75rem;
+  }
+}
+
+/* The root already reserves the scrollbar gutter; do not reserve it twice. */
+@supports (scrollbar-gutter: stable) {
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
   }
 }

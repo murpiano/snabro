@@ -328,3 +328,80 @@ test("preserves prototype attention motion and translucent row progress", async 
       .evaluate((el) => getComputedStyle(el).backgroundImage),
   ).toContain("rgba(168, 212, 84, 0.09)");
 });
+
+test("moves progress forward, snaps rewinds, and never restarts on play", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.getByRole("link", { name: "Все заявки", exact: true }).click();
+  const row = page.locator(".order-row");
+  const fill = () =>
+    row.evaluate((el) =>
+      Number.parseFloat(getComputedStyle(el).backgroundSize),
+    );
+  await expect.poll(fill).toBe(50);
+  await page
+    .getByRole("button", { name: "Следующий этап", exact: true })
+    .click();
+  await page.waitForTimeout(250);
+  const moving = await fill();
+  expect(moving).toBeGreaterThan(50);
+  expect(moving).toBeLessThan(65);
+  await expect.poll(fill).toBe(65);
+  await page
+    .getByRole("button", { name: "Воспроизвести", exact: true })
+    .click();
+  await page.waitForTimeout(250);
+  expect(await fill()).toBe(65);
+  await page.getByRole("button", { name: "Пауза", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Следующий этап", exact: true })
+    .click();
+  await page.waitForTimeout(150);
+  expect(await fill()).toBeGreaterThan(65);
+  await page
+    .getByRole("button", { name: "Предыдущий этап", exact: true })
+    .click();
+  expect(await fill()).toBe(65);
+  await page
+    .getByRole("button", { name: "Предыдущий этап", exact: true })
+    .click();
+  expect(await fill()).toBe(50);
+  await page.getByRole("button", { name: "Сброс", exact: true }).click();
+  await expect(row).toHaveCount(0);
+  await page.getByRole("button", { name: "Пауза", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Следующий этап", exact: true })
+    .click();
+  expect(await fill()).toBe(0);
+});
+
+test("keeps dialog layout stable and the entire supplier row clickable", async ({
+  page,
+}) => {
+  await page.addStyleTag({
+    content: "body[data-scroll-locked] { margin-right: 15px !important; }",
+  });
+  const main = page.locator("main");
+  const before = await main.boundingBox();
+  await page
+    .getByRole("button", { name: "Отменить заявку", exact: true })
+    .click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.waitForTimeout(300);
+  expect(await main.boundingBox()).toEqual(before);
+  await page
+    .getByRole("button", { name: "Продолжить работу", exact: true })
+    .click();
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+  expect(await main.boundingBox()).toEqual(before);
+  const row = page.locator(".item-row").first();
+  const cursors = await row.evaluate((el) =>
+    [el, ...el.querySelectorAll("*")].map(
+      (node) => getComputedStyle(node).cursor,
+    ),
+  );
+  expect(cursors.every((cursor) => cursor === "pointer")).toBe(true);
+  await row.locator("td").nth(2).click();
+  await expect(page.locator(".offers-row")).toBeVisible();
+});

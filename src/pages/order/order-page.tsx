@@ -64,11 +64,11 @@ function CancelRequest() {
             event.preventDefault();
             const target =
               trigger.current ?? document.getElementById("order-status");
-            target?.focus();
+            target?.focus({ preventScroll: true });
           }}
           onOpenAutoFocus={(e) => {
             e.preventDefault();
-            safe.current?.focus();
+            safe.current?.focus({ preventScroll: true });
           }}
         >
           <DialogHeader>
