@@ -44,7 +44,7 @@ export function Header() {
           Снабро
         </a>
         <span className="header-subtitle">Кабинет покупателя</span>
-        <DropdownMenu>
+        <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
@@ -103,7 +103,7 @@ export function PageTop({ detail }: { detail: boolean }) {
             <span>№ 853933</span>
           </nav>
         ) : (
-          <DropdownMenu>
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" className="company-select">
                 {companies[s.company].name}

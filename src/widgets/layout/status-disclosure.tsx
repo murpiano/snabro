@@ -39,6 +39,7 @@ export function StatusDisclosure() {
         </button>
       </PopoverTrigger>
       <PopoverContent
+        aria-label="Этапы заявки"
         className="w-72"
         align="start"
         onOpenAutoFocus={(e) => {
