@@ -221,3 +221,40 @@ test("reflows without horizontal scrolling and preserves the reference user menu
     ),
   ).toBe(true);
 });
+
+test("pauses automatic progress and stops at cancellation", async ({
+  page,
+}) => {
+  await page.getByRole("link", { name: "Все заявки", exact: true }).click();
+  await page.getByRole("button", { name: "Сброс", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Пауза", exact: true }),
+  ).toBeEnabled();
+  await expect(page.locator(".order-row")).toBeVisible({ timeout: 8000 });
+  await expect(page.locator(".order-row")).toContainText("Подбор товаров", {
+    timeout: 10000,
+  });
+  await page.getByRole("button", { name: "Пауза", exact: true }).click();
+  const fill = await page
+    .locator(".order-row")
+    .evaluate((el) => getComputedStyle(el).backgroundSize);
+  const count = await page.locator(".order-row td").nth(2).innerText();
+  await page.waitForTimeout(1500);
+  expect(
+    await page
+      .locator(".order-row")
+      .evaluate((el) => getComputedStyle(el).backgroundSize),
+  ).toBe(fill);
+  await expect(page.locator(".order-row td").nth(2)).toHaveText(count);
+  await page.locator(".order-link").click();
+  await page
+    .getByRole("button", { name: "Отменить заявку", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Отменить заявку", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Заявка отменена" }),
+  ).toBeFocused();
+});
