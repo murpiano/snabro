@@ -3,6 +3,22 @@ import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 
+async function expectOpaque(layer: import("@playwright/test").Locator) {
+  const minimumOpacity = await layer.evaluate(
+    (element) =>
+      new Promise<number>((resolve) => {
+        const samples: number[] = [];
+        function sample() {
+          samples.push(Number(getComputedStyle(element).opacity));
+          if (samples.length === 6) resolve(Math.min(...samples));
+          else requestAnimationFrame(sample);
+        }
+        sample();
+      }),
+  );
+  expect(minimumOpacity).toBe(1);
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto("./#order/853933");
   await expect(
@@ -100,19 +116,7 @@ test("cancels safely and restores focus when the dialog is dismissed", async ({
   });
   await trigger.click();
   const dialog = page.getByRole("dialog");
-  const minimumOpacity = await dialog.evaluate(
-    (element) =>
-      new Promise<number>((resolve) => {
-        const samples: number[] = [];
-        function sample() {
-          samples.push(Number(getComputedStyle(element).opacity));
-          if (samples.length === 6) resolve(Math.min(...samples));
-          else requestAnimationFrame(sample);
-        }
-        sample();
-      }),
-  );
-  expect(minimumOpacity).toBe(1);
+  await expectOpaque(dialog);
   await expect(
     dialog.getByRole("button", { name: "Продолжить работу" }),
   ).toBeFocused();
@@ -203,8 +207,16 @@ test("has no automatic accessibility violations on the main screens and dialog",
   await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Все заявки", exact: true }).click();
   await scan();
-  await page.locator(".status-trigger").click();
+  await page.locator(".status-trigger").focus();
+  await page.keyboard.press("Enter");
+  await expectOpaque(page.locator('[data-slot="popover-content"]'));
   await scan();
+  await page.keyboard.press("Escape");
+  await page.locator(".company-select").focus();
+  await page.keyboard.press("Enter");
+  await expectOpaque(page.getByRole("menu"));
+  await scan();
+  await page.keyboard.press("Escape");
 });
 
 test("reflows without horizontal scrolling and preserves the reference user menu", async ({
