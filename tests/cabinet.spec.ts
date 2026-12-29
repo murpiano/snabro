@@ -283,3 +283,48 @@ test("pauses automatic progress and stops at cancellation", async ({
     page.getByRole("heading", { name: "Заявка отменена" }),
   ).toBeFocused();
 });
+
+test("preserves prototype attention motion and translucent row progress", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await advanceToReview(page);
+  const button = page.getByRole("button", {
+    name: "Подтвердить предложение",
+    exact: true,
+  });
+  const orbit = button.locator(".action-orbit");
+  const buttonBox = await button.boundingBox();
+  const orbitBox = await orbit.boundingBox();
+  expect(buttonBox).not.toBeNull();
+  expect(orbitBox?.width).toBeCloseTo(buttonBox!.width - 2, 0);
+  expect(orbitBox?.height).toBeCloseTo(buttonBox!.height - 2, 0);
+  const rect = orbit.locator("rect");
+  const first = await rect.evaluate(
+    (el) => getComputedStyle(el).strokeDashoffset,
+  );
+  await expect
+    .poll(() => rect.evaluate((el) => getComputedStyle(el).strokeDashoffset))
+    .not.toBe(first);
+  await button.click();
+  await expect(
+    page
+      .getByRole("button", { name: "Подтвердить оплату", exact: true })
+      .locator(".action-orbit"),
+  ).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".action-orbit rect")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await page.getByRole("link", { name: "Все заявки", exact: true }).click();
+  await expect(page.locator(".order-row")).toHaveCSS(
+    "background-color",
+    "rgb(255, 255, 255)",
+  );
+  expect(
+    await page
+      .locator(".order-row")
+      .evaluate((el) => getComputedStyle(el).backgroundImage),
+  ).toContain("rgba(168, 212, 84, 0.09)");
+});
