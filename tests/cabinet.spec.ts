@@ -100,6 +100,19 @@ test("cancels safely and restores focus when the dialog is dismissed", async ({
   });
   await trigger.click();
   const dialog = page.getByRole("dialog");
+  const minimumOpacity = await dialog.evaluate(
+    (element) =>
+      new Promise<number>((resolve) => {
+        const samples: number[] = [];
+        function sample() {
+          samples.push(Number(getComputedStyle(element).opacity));
+          if (samples.length === 6) resolve(Math.min(...samples));
+          else requestAnimationFrame(sample);
+        }
+        sample();
+      }),
+  );
+  expect(minimumOpacity).toBe(1);
   await expect(
     dialog.getByRole("button", { name: "Продолжить работу" }),
   ).toBeFocused();
