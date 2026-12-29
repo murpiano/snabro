@@ -209,7 +209,7 @@ test("has no automatic accessibility violations on the main screens and dialog",
   await scan();
   await page.locator(".status-trigger").focus();
   await page.keyboard.press("Enter");
-  await expectOpaque(page.locator('[data-slot="popover-content"]'));
+  await expectOpaque(page.getByRole("dialog", { name: "Этапы заявки" }));
   await scan();
   await page.keyboard.press("Escape");
   await page.locator(".company-select").focus();
